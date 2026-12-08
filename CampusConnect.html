@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Smart Campus</title>
+<style>
+
+:root{--navy:#111a35;--purple:#4934d4;--purple2:#3621a7;--lav:#f2f1ff;--line:#e4e5f5;--muted:#68708b;--green:#19a66a;--orange:#e98b27;--red:#df5353;--shadow:0 12px 32px rgba(31,35,90,.08)}
+
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7ff;color:#18213c;font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:25px;letter-spacing:-1px}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#21126d,#5945e7);color:#fff;display:grid;place-items:center;font-size:24px}
+.brand span{color:var(--purple)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.role-pill{border:1px solid var(--line);background:#fafaff;border-radius:30px;padding:9px 13px;color:#4c5270;font-size:13px}
+.avatar{width:38px;height:38px;border:0;border-radius:50%;background:#4a38d1;color:#fff;font-weight:800}
+.layout{display:grid;grid-template-columns:235px 1fr;max-width:1600px;margin:auto;min-height:calc(100vh - 76px)}
+.sidebar{background:linear-gradient(180deg,#17213d,#10182e);padding:25px 16px;color:#fff;display:flex;flex-direction:column;gap:8px}
+.side-brand{font-size:14px;font-weight:750;padding:7px 10px 28px;display:flex;align-items:center;gap:9px}
+.side-brand b{font-size:21px}
+.nav-btn{border:0;background:transparent;color:#cbd2e8;padding:12px 13px;border-radius:9px;text-align:left;display:flex;align-items:center;gap:12px;font-size:14px;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(90deg,#4935d8,#3928b5);color:#fff}
+.nav-btn .ico{width:19px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto}
+.main{padding:27px 30px 40px;min-width:0}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.welcome h1{font-size:25px;margin:0 0 5px}
+.welcome p{margin:0;color:var(--muted);font-size:13px}
+.date{color:var(--muted);font-size:13px}
+.page{display:none}
+.page.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.stat,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.stat{padding:17px 18px;display:flex;align-items:center;gap:13px}
+.stat-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#eeedff}
+.stat:nth-child(2) .stat-icon{background:#e5f8ef}
+.stat:nth-child(3) .stat-icon{background:#fff1e4}
+.stat:nth-child(4) .stat-icon{background:#f1eaff}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:25px;margin-top:4px}
+.dashboard-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.panel{padding:20px;margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.panel-head h2{font-size:16px;margin:0}
+.subtle{font-size:12px;color:var(--muted)}
+.hero{min-height:205px;border-radius:13px;padding:26px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(90deg,rgba(13,22,47,.82),rgba(13,22,47,.12)),linear-gradient(135deg,#7c9a76,#3c6682 55%,#9aaf85);position:relative;overflow:hidden}
+.hero:after{content:"🏫";position:absolute;font-size:135px;right:25px;top:25px;opacity:.25}
+.hero h2{font-size:25px;margin:0 0 8px;position:relative;z-index:1}
+.hero p{margin:0 0 14px;color:#eef0ff;position:relative;z-index:1}
+.btn{border:0;background:var(--purple);color:#fff;border-radius:9px;padding:11px 16px;font-weight:700;font-size:13px}
+.btn:hover{background:var(--purple2)}
+.btn.light{background:#efedff;color:var(--purple)}
+.btn.danger{background:#fff0f0;color:#c63d3d}
+.btn.small{padding:7px 10px;font-size:12px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fcfcff;text-align:left}
+.quick b{display:block;margin:6px 0 3px;font-size:13px}
+.quick span{font-size:12px;color:var(--muted)}
+.announcement{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eff0f7}
+.announcement:last-child{border:0}
+.ann-icon{width:38px;height:38px;border-radius:12px;background:#f0edff;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.announcement b{font-size:13px}
+.announcement p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.complaint-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eff0f7}
+.complaint-row:last-child{border:0}
+.thumb{width:47px;height:47px;border-radius:10px;background:#f0efff;display:grid;place-items:center;font-size:23px;flex-shrink:0;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.complaint-info{flex:1;min-width:0}
+.complaint-info b{font-size:13px}
+.complaint-info p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.status{font-size:11px;font-weight:750;border-radius:20px;padding:6px 10px;white-space:nowrap;background:#fff2dd;color:#a96913}
+.status.resolved{background:#e1f8eb;color:#12824f}
+.status.progress{background:#e8efff;color:#365eb7}
+.status.pending{background:#fff1df;color:#a96913}
+.section-title{font-size:23px;margin:0 0 5px}
+.section-desc{color:var(--muted);font-size:13px;margin:0 0 20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dfe1f1;border-radius:9px;padding:12px 13px;background:#fff;outline:none;color:#202846}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7669e9;box-shadow:0 0 0 3px #efedff}
+.field textarea{min-height:100px;resize:vertical}
+.upload{border:1.5px dashed #b8b7e9;background:#fafaff;border-radius:12px;min-height:145px;display:grid;place-items:center;text-align:center;padding:15px;color:#555d80;cursor:pointer}
+.upload strong{display:block;margin:7px 0 3px}
+.upload small{font-size:11px}
+.upload img{max-height:130px;max-width:100%;border-radius:8px}
+.form-actions{display:flex;gap:10px;align-items:center}
+.filterbar{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.filterbar input,.filterbar select{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff}
+.complaint-card{display:flex;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:12px;margin-bottom:11px;background:#fff}
+.complaint-card .thumb{width:62px;height:62px}
+.complaint-card .complaint-info b{font-size:14px}
+.complaint-card .complaint-info p{font-size:12px}
+.complaint-card .right{display:flex;align-items:center;gap:9px;margin-left:auto}
+.notice-card{padding:17px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;display:flex;gap:13px;background:#fff}
+.notice-card .ann-icon{width:45px;height:45px}
+.notice-card h3{margin:0;font-size:14px}
+.notice-card p{font-size:13px;color:var(--muted);margin:6px 0}
+.notice-card small{color:#8990a7}
+.map-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
+.map-canvas{height:420px;position:relative;overflow:hidden;border-radius:13px;background-color:#dcebd0;background-image:linear-gradient(35deg,transparent 46%,#fff 47%,#fff 51%,transparent 52%),linear-gradient(125deg,transparent 43%,#fff 44%,#fff 48%,transparent 49%),repeating-linear-gradient(0deg,transparent 0 54px,rgba(255,255,255,.7) 55px 63px),repeating-linear-gradient(90deg,transparent 0 66px,rgba(255,255,255,.7) 67px 75px)}
+.building{position:absolute;border:1px solid #b7c5ad;background:#d1d5c6;border-radius:7px;box-shadow:0 3px 7px #8da18b66;padding:12px 7px;font-size:11px;font-weight:700;color:#4c5d4b;text-align:center;cursor:pointer}
+.building:hover{background:#e9e5ff;border-color:#6959dc}
+.pin{position:absolute;border:0;border-radius:20px;background:#fff;color:#4332c8;padding:7px 10px;box-shadow:0 4px 12px #33446633;font-size:12px;font-weight:800}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.admin-stats .stat{padding:14px}
+.admin-stats .stat strong{font-size:21px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #eff0f7;font-size:12px}
+th{color:#747b94;font-weight:700;background:#fafaff}
+td{color:#333b57}
+td select{padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.toast{position:fixed;right:22px;bottom:22px;background:#17213d;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:var(--shadow);z-index:30;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.modal-backdrop{position:fixed;inset:0;background:#11182f88;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:23px;max-width:390px;width:100%;box-shadow:0 20px 60px #11182f44}
+.modal h2{margin:0 0 8px;font-size:19px}
+.modal p{font-size:13px;color:var(--muted);line-height:1.5}
+.modal .field{margin:13px 0}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.mobile-menu{display:none;border:0;background:#f0edff;color:var(--purple);border-radius:8px;padding:8px 10px;font-size:18px}
+
+@media(max-width:1000px){.layout{grid-template-columns:205px 1fr}
+.main{padding:22px 18px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.dashboard-grid,.map-layout{grid-template-columns:1fr}
+.admin-stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){.topbar{height:64px;padding:0 15px}
+.brand{font-size:20px}
+.brand-mark{width:36px;height:36px}
+.role-pill{display:none}
+.mobile-menu{display:block}
+.layout{display:block}
+.sidebar{position:fixed;left:-255px;top:64px;bottom:0;width:235px;z-index:15;transition:.25s;box-shadow:10px 0 30px #10182e33}
+.sidebar.open{left:0}
+.main{padding:20px 14px}
+.welcome h1{font-size:21px}
+.date{display:none}
+.stats{gap:9px}
+.stat{padding:13px 11px;gap:9px}
+.stat-icon{width:36px;height:36px}
+.stat strong{font-size:21px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.complaint-card{align-items:flex-start;flex-wrap:wrap}
+.complaint-card .right{margin-left:76px}
+.map-canvas{height:340px}
+.hero{min-height:185px}
+.hero h2{font-size:21px}
+.panel{padding:15px}
+.quick-grid{grid-template-columns:1fr 1fr}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button><div class="brand"><div class="brand-mark">🏛</div>Campus<span>Connect</span></div></div>
+  <div class="top-actions"><a href="MIT_Mysore_College_Website.html" class="btn light">← MIT Mysore Website</a><span class="role-pill" id="roleLabel">Student View</span><button class="avatar" id="profileBtn" title="Switch demo role">G</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand"><b>🏛</b> CampusConnect</div>
+  <button class="nav-btn active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button class="nav-btn" data-page="report"><span class="ico">✎</span>Report Issue</button>
+  <button class="nav-btn" data-page="track"><span class="ico">◉</span>Track Status</button>
+  <button class="nav-btn" data-page="announcements"><span class="ico">◀</span>Announcements</button>
+  <button class="nav-btn" data-page="map"><span class="ico">⌖</span>Campus Map</button>
+  <button class="nav-btn admin-only" data-page="admin" style="display:none"><span class="ico">▦</span>Admin Dashboard</button>
+  <div class="side-bottom"><button class="nav-btn" id="logoutBtn"><span class="ico">⇥</span>Logout / Reset Demo</button></div>
+</aside>
+<main class="main">
+  <div class="welcome"><div><h1 id="greeting">Hello, Gagan R 👋</h1><p>Welcome back to CampusConnect!</p></div><div class="date" id="today"></div></div>
+
+  <section class="page active" id="page-dashboard">
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">📢</div><div><small>Total Updates</small><strong id="statUpdates">12</strong></div></div>
+      <div class="stat"><div class="stat-icon">📋</div><div><small>Issues Raised</small><strong id="statRaised">2</strong></div></div>
+      <div class="stat"><div class="stat-icon">✅</div><div><small>Resolved</small><strong id="statResolved">5</strong></div></div>
+            <div class="stat"><div class="stat-icon">🗓️</div><div><small>Upcoming Events</small><strong id="statEvents">3</strong></div></div>
+    </div>
+    <div class="dashboard-grid">
+      <div>
+        <div class="hero"><h2>A Smarter Campus<br>Together</h2><p>One platform. A smarter campus.</p><div><button class="btn" data-go="report">Report an issue →</button></div></div>
+        <div class="panel" style="margin-top:18px"><div class="panel-head"><h2>My Recent Complaints</h2><button class="btn light small" data-go="track">View all →</button></div><div id="recentComplaints"></div></div>
+      </div>
+      <div>
+        <div class="panel"><div class="panel-head"><h2>Quick Actions</h2></div><div class="quick-grid">
+          <button class="quick" data-go="report">📝<b>Report an Issue</b><span>Submit a campus complaint</span></button>
+          <button class="quick" data-go="track">🔎<b>Track Status</b><span>Check your reports</span></button>
+          <button class="quick" data-go="announcements">📣<b>Announcements</b><span>Latest campus updates</span></button>
+          <button class="quick" data-go="map">📍<b>Campus Map</b><span>Find campus locations</span></button>
+        </div></div>
+        <div class="panel"><div class="panel-head"><h2>Latest Announcements</h2><button class="btn light small" data-go="announcements">View all →</button></div><div id="recentAnnouncements"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-report">
+    <h2 class="section-title">Report a New Issue</h2><p class="section-desc">Help us keep our campus clean, safe and better for everyone.</p>
+    <div class="panel">
+      <form id="reportForm" class="form-grid">
+        <div class="field"><label>Upload Photo</label><label class="upload" for="issuePhoto" id="uploadBox"><div><div style="font-size:30px">📷</div><strong>Upload Photo</strong><small>Click to browse (JPG, PNG – optional)</small></div></label><input type="file" id="issuePhoto" accept="image/*" hidden></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="field"><label for="category">Category *</label><select id="category" required><option value="">Select Category</option><option>Water Leakage</option><option>Electrical Problem</option><option>Road Damage</option><option>Garbage / Cleanliness</option><option>Broken Furniture</option><option>Internet / Wi-Fi</option><option>Security Concern</option><option>Other</option></select></div>
+          <div class="field"><label for="location">Location *</label><input id="location" required placeholder="e.g. Library Block"></div>
+          <div class="field"><label for="landmark">Nearby Landmark</label><input id="landmark" placeholder="e.g. Near the main entrance"></div>
+        </div>
+        <div class="field full"><label for="description">Description *</label><textarea id="description" required placeholder="Describe the issue clearly. Include any useful details..."></textarea></div>
+        <div class="field full form-actions"><button class="btn" type="submit">Submit Report</button><button class="btn light" type="reset" id="clearReport">Clear Form</button><span class="subtle">Your report will be saved in this browser.</span></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="page-track">
+    <h2 class="section-title">Track Complaint Status</h2><p class="section-desc">Follow the progress of issues reported by you.</p>
+    <div class="filterbar"><input id="complaintSearch" placeholder="Search by ID, category or location..."><select id="statusFilter"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+    <div id="allComplaints"></div>
+  </section>
+
+  <section class="page" id="page-announcements">
+    <h2 class="section-title">Campus Announcements</h2><p class="section-desc">Stay updated with the latest news, events and notices.</p>
+    <div id="announcementList"></div>
+  </section>
+
+  <section class="page" id="page-map">
+    <h2 class="section-title">Campus Map</h2><p class="section-desc">Explore important campus locations. Select a building to view sample information.</p>
+    <div class="map-layout">
+      <div class="panel"><div class="panel-head"><h2>Interactive Campus Map</h2><span class="subtle">Demo layout · not to scale</span></div>
+        <div class="map-canvas">
+          <button class="building" style="left:8%;top:12%;width:24%;height:17%" data-place="Library">📚<br>Library</button>
+          <button class="building" style="left:42%;top:8%;width:25%;height:20%" data-place="Main Block">🏫<br>Main Block</button>
+          <button class="building" style="left:72%;top:22%;width:20%;height:17%" data-place="Canteen">🍽️<br>Canteen</button>
+          <button class="building" style="left:12%;top:57%;width:25%;height:18%" data-place="Computer Science Block">💻<br>CSE Block</button>
+          <button class="building" style="left:48%;top:53%;width:23%;height:18%" data-place="Auditorium">🎤<br>Auditorium</button>
+          <button class="building" style="left:75%;top:67%;width:18%;height:17%" data-place="Sports Ground">⚽<br>Sports</button>
+          <button class="pin" style="left:35%;top:39%" data-place="Student Services">📍 Student Services</button>
+        </div>
+      </div>
+      <div class="panel"><div class="panel-head"><h2>Campus Locations</h2></div><div id="placeInfo"><div class="empty">📍<br><br>Select a building on the map to see details.</div></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-admin">
+    <h2 class="section-title">Admin Dashboard</h2><p class="section-desc">Monitor campus complaints and update their progress.</p>
+    <div class="admin-stats">
+      <div class="stat"><div class="stat-icon">📋</div><div><small>Total Issues</small><strong id="adminTotal">0</strong></div></div>
+      <div class="stat"><div class="stat-icon">✅</div><div><small>Resolved</small><strong id="adminResolved">0</strong></div></div>
+      <div class="stat"><div class="stat-icon">⏳</div><div><small>Pending</small><strong id="adminPending">0</strong></div></div>
+      <div class="stat"><div class="stat-icon">🗓️</div><div><small>Events</small><strong>3</strong></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Manage Complaints</h2><span class="subtle">Change a status to update the student's view</span></div><div class="table-wrap"><table><thead><tr><th>Complaint ID</th><th>Issue</th><th>Location</th><th>Date</th><th>Status</th></tr></thead><tbody id="adminTable"></tbody></table></div></div>
+    <div class="panel"><div class="panel-head"><h2>Demo Admin Tools</h2></div><p class="subtle">Add a sample announcement to the student notice board.</p><div class="form-grid"><div class="field"><label>Announcement title</label><input id="newAnnTitle" placeholder="e.g. Campus Wi-Fi Maintenance"></div><div class="field"><label>Message</label><input id="newAnnText" placeholder="Enter announcement details"></div><div class="field full"><button class="btn" id="addAnnouncement">Publish Announcement</button></div></div></div>
+  </section>
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="roleModal"><div class="modal"><h2>Switch Demo Account</h2><p>This prototype has sample Student and Admin views. No real authentication is connected.</p><div class="field"><label>Select role</label><select id="roleSelect"><option value="student">Student – Gagan R</option><option value="admin">Admin – Campus Administrator</option></select></div><div class="modal-actions"><button class="btn light" id="cancelRole">Cancel</button><button class="btn" id="applyRole">Continue</button></div></div></div>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const today = new Date();
+$('#today').textContent = today.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const initialComplaints = [
+ {id:'CC-1024',category:'Water Leakage',location:'Library Block',landmark:'Near washroom',description:'Water is leaking continuously from the tap.',date:'Dec 6, 2026',status:'In Progress',photo:'🚰'},
+ {id:'CC-1023',category:'Broken Chair',location:'CSE Block',landmark:'Room 204',description:'One chair is damaged and needs repair.',date:'Dec 5, 2026',status:'Resolved',photo:'🪑'}
+];
+const initialAnnouncements = [
+ {icon:'🗓️',title:'Tech Fest 2027',text:'Registrations open now! Register with your department coordinator.',date:'Dec 7, 2026',type:'Event'},
+ {icon:'ℹ️',title:'Library Timings Updated',text:'The library will remain open until 8 PM on working days.',date:'Dec 6, 2026',type:'Notice'},
+ {icon:'⚠️',title:'Maintenance Notice',text:'Water supply may be affected in the CSE Block during maintenance.',date:'Dec 1, 2026',type:'Maintenance'}
+];
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
+let complaints=load('cc_complaints',initialComplaints), announcements=load('cc_announcements',initialAnnouncements), role=localStorage.getItem('cc_role')||'student', photoData='';
+function save(){localStorage.setItem('cc_complaints',JSON.stringify(complaints));localStorage.setItem('cc_announcements',JSON.stringify(announcements));localStorage.setItem('cc_role',role)}
+function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function statusClass(s){return s==='Resolved'?'resolved':s==='In Progress'?'progress':'pending'}
+function showPage(name){if(name==='admin'&&role!=='admin'){toast('Switch to Admin demo account to access this page.');return}$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));$$('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('#sidebar').classList.remove('open');render();window.scrollTo({top:0,behavior:'smooth'})}
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+$('#menuToggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+function render(){
+ $('#roleLabel').textContent=role==='admin'?'Admin View':'Student View';$('#profileBtn').textContent=role==='admin'?'A':'G';$('#greeting').textContent=role==='admin'?'Hello, Administrator 👋':'Hello, Gagan R 👋';
+ $$('.admin-only').forEach(b=>b.style.display=role==='admin'?'flex':'none');
+ const resolved=complaints.filter(c=>c.status==='Resolved').length;
+ $('#statUpdates').textContent=announcements.length+9;$('#statRaised').textContent=complaints.length;$('#statResolved').textContent=resolved+3;$('#statEvents').textContent=announcements.filter(a=>a.type==='Event').length||3;
+ $('#recentComplaints').innerHTML=complaints.slice(0,3).map(complaintRow).join('')||'<div class="empty">No complaints yet. Report an issue to get started.</div>';
+ $('#recentAnnouncements').innerHTML=announcements.slice(0,3).map(announcementRow).join('');
+ $('#announcementList').innerHTML=announcements.map(a=>`<div class="notice-card"><div class="ann-icon">${a.icon||'📢'}</div><div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p><small>${esc(a.type||'Notice')} · ${esc(a.date||'Recently')}</small></div></div>`).join('')||'<div class="empty">No announcements yet.</div>';
+ renderComplaints();renderAdmin();
+}
+function complaintRow(c){return `<div class="complaint-row"><div class="thumb">${c.photo&&c.photo.startsWith('data:')?`<img src="${c.photo}">`:c.photo||'📋'}</div><div class="complaint-info"><b>${esc(c.category)}</b><p>${esc(c.location)} · ${esc(c.date)}</p></div><span class="status ${statusClass(c.status)}">${esc(c.status)}</span></div>`}
+function announcementRow(a){return `<div class="announcement"><div class="ann-icon">${a.icon||'📢'}</div><div><b>${esc(a.title)}</b><p>${esc(a.text)}</p></div></div>`}
+function renderComplaints(){
+ let q=($('#complaintSearch')?.value||'').toLowerCase(), f=$('#statusFilter')?.value||'All';
+ let list=complaints.filter(c=>(f==='All'||c.status===f)&&[c.id,c.category,c.location].join(' ').toLowerCase().includes(q));
+ $('#allComplaints').innerHTML=list.map(c=>`<div class="complaint-card"><div class="thumb">${c.photo&&c.photo.startsWith('data:')?`<img src="${c.photo}">`:c.photo||'📋'}</div><div class="complaint-info"><b>${esc(c.category)} <span class="subtle">· ${esc(c.id)}</span></b><p>📍 ${esc(c.location)} ${c.landmark?'· '+esc(c.landmark):''}</p><p>${esc(c.description)} · ${esc(c.date)}</p></div><div class="right"><span class="status ${statusClass(c.status)}">${esc(c.status)}</span></div></div>`).join('')||'<div class="panel empty">No complaints match your search.</div>';
+}
+function renderAdmin(){
+ let resolved=complaints.filter(c=>c.status==='Resolved').length,pending=complaints.filter(c=>c.status==='Pending').length;
+  $('#adminTotal').textContent=complaints.length;$('#adminResolved').textContent=resolved;$('#adminPending').textContent=pending;
+ $('#adminTable').innerHTML=complaints.map(c=>`<tr><td><b>${esc(c.id)}</b></td><td>${esc(c.category)}</td><td>${esc(c.location)}</td><td>${esc(c.date)}</td><td><select data-status-id="${c.id}"><option ${c.status==='Pending'?'selected':''}>Pending</option><option ${c.status==='In Progress'?'selected':''}>In Progress</option><option ${c.status==='Resolved'?'selected':''}>Resolved</option></select></td></tr>`).join('')||'<tr><td colspan="5">No complaints submitted.</td></tr>';
+ $$('[data-status-id]').forEach(sel=>sel.addEventListener('change',e=>{let c=complaints.find(x=>x.id===e.target.dataset.statusId);if(c){c.status=e.target.value;save();render();toast(`${c.id} status updated to ${c.status}`)}}));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#issuePhoto').addEventListener('change',e=>{let file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){toast('Please choose an image smaller than 2 MB.');e.target.value='';return}let r=new FileReader();r.onload=()=>{photoData=r.result;$('#uploadBox').innerHTML=`<img src="${photoData}" alt="Selected issue photo"><small>Click to change photo</small>`};r.readAsDataURL(file)});
+$('#reportForm').addEventListener('submit',e=>{e.preventDefault();let c={id:'CC-'+(1025+complaints.length),category:$('#category').value,location:$('#location').value.trim(),landmark:$('#landmark').value.trim(),description:$('#description').value.trim(),date:today.toLocaleDateString('en-IN',{month:'short',day:'numeric',year:'numeric'}),status:'Pending',photo:photoData||'📋'};complaints.unshift(c);save();e.target.reset();photoData='';$('#uploadBox').innerHTML='<div><div style="font-size:30px">📷</div><strong>Upload Photo</strong><small>Click to browse (JPG, PNG – optional)</small></div>';toast('Complaint submitted! Your ID is '+c.id);showPage('track')});
+$('#clearReport').addEventListener('click',()=>{photoData='';setTimeout(()=>$('#uploadBox').innerHTML='<div><div style="font-size:30px">📷</div><strong>Upload Photo</strong><small>Click to browse (JPG, PNG – optional)</small></div>',0)});
+$('#complaintSearch').addEventListener('input',renderComplaints);$('#statusFilter').addEventListener('change',renderComplaints);
+const places={'Library':['📚','Books, reading areas and study spaces.','Monday–Saturday · 8:00 AM–8:00 PM'],'Main Block':['🏫','Main academic building, classrooms and administrative offices.','Monday–Saturday · 9:00 AM–5:00 PM'],'Canteen':['🍽️','Food court and student refreshment area.','Monday–Saturday · 8:00 AM–5:00 PM'],'Computer Science Block':['💻','Computer science labs, faculty rooms and classrooms.','Monday–Saturday · 9:00 AM–5:00 PM'],'Auditorium':['🎤','Seminars, cultural programmes and campus events.','As per event schedule'],'Sports Ground':['⚽','Outdoor sports and student recreation area.','Daily · 6:00 AM–6:00 PM'],'Student Services':['🧑‍💼','Student help desk and general support services.','Monday–Friday · 9:00 AM–4:30 PM']};
+$$('[data-place]').forEach(b=>b.addEventListener('click',()=>{let p=b.dataset.place,d=places[p];$('#placeInfo').innerHTML=`<div style="font-size:34px;margin-bottom:10px">${d[0]}</div><h3 style="margin:0 0 8px">${esc(p)}</h3><p style="font-size:13px;color:var(--muted);line-height:1.6">${esc(d[1])}</p><div style="background:#f5f4ff;border-radius:9px;padding:12px;font-size:12px">🕒 ${esc(d[2])}</div><p class="subtle" style="margin-top:15px">Sample campus directory information.</p>`}));
+$('#profileBtn').addEventListener('click',()=>{$('#roleSelect').value=role;$('#roleModal').classList.add('show')});
+$('#cancelRole').addEventListener('click',()=>$('#roleModal').classList.remove('show'));
+$('#applyRole').addEventListener('click',()=>{role=$('#roleSelect').value;save();$('#roleModal').classList.remove('show');render();showPage(role==='admin'?'admin':'dashboard');toast('Switched to '+(role==='admin'?'Admin':'Student')+' demo view')});
+$('#logoutBtn').addEventListener('click',()=>{if(confirm('Reset demo data to the original sample complaints and announcements?')){complaints=JSON.parse(JSON.stringify(initialComplaints));announcements=JSON.parse(JSON.stringify(initialAnnouncements));role='student';save();render();showPage('dashboard');toast('Demo data has been reset.')}});
+$('#addAnnouncement').addEventListener('click',()=>{let title=$('#newAnnTitle').value.trim(),text=$('#newAnnText').value.trim();if(!title||!text){toast('Enter both an announcement title and message.');return}announcements.unshift({icon:'📢',title,text,date:today.toLocaleDateString('en-IN',{month:'short',day:'numeric',year:'numeric'}),type:'Notice'});save();$('#newAnnTitle').value='';$('#newAnnText').value='';render();toast('Announcement published to the demo notice board.')});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIT Mysore | Maharaja Institute of Technology Mysore</title>
+<style>
+
+:root{--blue:#102b59;--blue2:#174a88;--gold:#e5a928;--ink:#17233c;--muted:#66728a;--bg:#f5f7fb;--line:#e3e8f0;--white:#fff}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+button,input,select,textarea{font:inherit}
+button,a{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.top-strip{background:#0b2044;color:#e9eef8;padding:9px 5%;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px}
+.top-strip a{color:#ffd36b;margin-right:15px}
+.masthead{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:white}
+.identity{display:flex;align-items:center;gap:14px}
+.logo{height:62px;width:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#102b59,#2772b7);color:#fff;font-size:30px;border:3px solid #e6b94e}
+.identity h1{font-size:22px;line-height:1.1;margin:0;color:#102b59}
+.identity p{margin:5px 0 0;color:#68758b;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.admission-call{text-align:right;font-size:13px;color:var(--muted)}
+.admission-call strong{display:block;color:#a56c00;font-size:19px;margin-top:5px}
+.nav{background:#123464;color:white;position:sticky;top:0;z-index:20;box-shadow:0 4px 12px #0a1b3430}
+.nav-inner{padding:0 5%;display:flex;align-items:center;gap:0}
+.nav a,.nav button{display:block;padding:16px 13px;border:0;background:transparent;color:white;font-size:13px;white-space:nowrap}
+.nav a:hover,.nav button:hover,.nav .active{background:#e0a52a;color:#102b59}
+.nav .navlinks{display:flex;align-items:center;flex:1}
+.nav .apply{background:#e5a928;color:#102b59;font-weight:bold;border-radius:4px;margin:7px 0 7px 10px;padding:10px 16px}
+.nav .campus-connect{background:#19a66a;color:#fff;font-weight:bold;border-radius:4px;margin:7px 0 7px 10px;padding:10px 16px}
+.nav .campus-connect:hover{background:#12824f;color:#fff}
+.menu-toggle{display:none;color:white;background:none;border:0;font-size:23px;padding:10px}
+.dropdown{position:relative}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;background:#fff;color:#17233c;min-width:230px;box-shadow:0 12px 25px #15294a22;border-top:3px solid var(--gold);max-height:70vh;overflow:auto}
+.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{color:#27344d;padding:11px 15px;border-bottom:1px solid #eef1f6;white-space:normal}
+.dropdown-menu a:hover{color:#fff}
+.ticker{background:#fff8e9;border-bottom:1px solid #f2dfb8;padding:10px 5%;display:flex;gap:15px;align-items:center;font-size:12px}
+.ticker b{background:#a56c00;color:#fff;padding:6px 9px;border-radius:3px;white-space:nowrap}
+.ticker marquee{color:#37435a}
+.hero{min-height:440px;background:linear-gradient(90deg,#071d3be8 0%,#0d3157c9 50%,#102c4a45 100%),linear-gradient(135deg,#355b78,#9da88a 50%,#d5c39a);display:flex;align-items:center;padding:65px 8%;color:white;position:relative;overflow:hidden}
+.hero:after{content:"🏛";position:absolute;right:9%;font-size:220px;opacity:.16}
+.hero-content{max-width:650px;position:relative;z-index:1}
+.eyebrow{color:#ffd36b;text-transform:uppercase;letter-spacing:2px;font-weight:bold;font-size:12px}
+.hero h2{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:15px 0}
+.hero p{font-size:16px;line-height:1.7;color:#e7edf7;max-width:570px}
+.btn{display:inline-block;border:0;border-radius:4px;background:var(--gold);color:#142c4e;font-weight:bold;padding:12px 18px;margin:7px 7px 0 0;font-size:13px}
+.btn.outline{border:1px solid #fff;background:transparent;color:white}
+.btn.blue{background:var(--blue);color:white}
+.btn.light{background:#edf3fb;color:var(--blue)}
+.quick-links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 5%;margin-top:-30px;position:relative;z-index:2}
+.quick{background:white;padding:20px;border-radius:7px;box-shadow:0 8px 25px #13294b18;border:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.quick .qicon{height:42px;width:42px;display:grid;place-items:center;border-radius:50%;background:#edf3fb;font-size:21px}
+.quick b{display:block;font-size:13px}
+.quick small{color:var(--muted);font-size:11px;display:block;margin-top:4px}
+.section{padding:65px 5%}
+.section.alt{background:var(--bg)}
+.section-head{text-align:center;max-width:720px;margin:0 auto 32px}
+.section-head .eyebrow{color:#ad780d}
+.section-head h2{font-size:30px;color:var(--blue);margin:9px 0}
+.section-head p{font-size:14px;line-height:1.7;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:35px;align-items:center;max-width:1200px;margin:auto}
+.about-art{min-height:310px;border-radius:10px;background:linear-gradient(140deg,#14365f,#7291a4);display:grid;place-items:center;color:white;font-size:110px;position:relative;overflow:hidden}
+.about-art:after{content:"MAHARAJA INSTITUTE OF TECHNOLOGY";position:absolute;bottom:20px;font-size:11px;letter-spacing:2px}
+.about-copy h2{font-size:29px;color:var(--blue);margin:8px 0 15px}
+.about-copy p{color:var(--muted);font-size:14px;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:auto}
+.feature,.course,.info-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;box-shadow:0 5px 20px #102b5909}
+.feature .symbol{font-size:30px}
+.feature h3,.course h3{color:var(--blue);font-size:17px;margin:12px 0 8px}
+.feature p,.course p,.info-card p{font-size:13px;line-height:1.65;color:var(--muted)}
+.text-link{color:#a36c00;font-weight:bold;font-size:12px}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:1200px;margin:auto}
+.course{padding:0;overflow:hidden}
+.course-top{background:linear-gradient(120deg,#173761,#3474a2);color:#fff;padding:20px;font-size:28px}
+.course-body{padding:18px}
+.course-body h3{margin:0 0 8px}
+.course-body small{color:#a36c00;font-weight:bold}
+.stats-band{background:#102b59;color:white;display:grid;grid-template-columns:repeat(4,1fr);padding:35px 7%;gap:15px;text-align:center}
+.stat strong{display:block;font-size:31px;color:#ffd36b}
+.stat span{font-size:12px;color:#d6dfed}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1200px;margin:auto}
+.notice{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+.notice:last-child{border:0}
+.notice-date{background:#edf3fb;color:var(--blue);border-radius:5px;min-width:52px;height:52px;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:bold}
+.notice h3{margin:0;font-size:14px}
+.notice p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.5}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1200px;margin:auto}
+.gallery-item{height:170px;border-radius:7px;background:linear-gradient(135deg,#23496d,#8ca69b);display:grid;place-items:center;color:white;font-size:40px;cursor:pointer;position:relative;overflow:hidden}
+.gallery-item:nth-child(2n){background:linear-gradient(135deg,#7c674a,#d3b77e)}
+.gallery-item span{position:absolute;bottom:0;left:0;right:0;background:#091e3bcc;padding:10px;font-size:12px}
+.page{display:none;min-height:60vh}
+.page.active{display:block}
+.inner-hero{background:linear-gradient(100deg,#102b59,#28608e);color:#fff;padding:45px 5%}
+.inner-hero h2{font-size:32px;margin:0 0 8px}
+.inner-hero p{margin:0;color:#dce6f3;font-size:13px}
+.content{padding:40px 5%;max-width:1250px;margin:auto}
+.content h2{color:var(--blue)}
+.content p{line-height:1.7;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.info-card h3{margin:0 0 8px;color:var(--blue)}
+.searchbar{display:flex;gap:8px;max-width:560px;margin:0 auto 22px}
+.searchbar input,.form input,.form select,.form textarea{padding:12px;border:1px solid #d8dfeb;border-radius:5px;width:100%;outline:none}
+.searchbar input:focus,.form input:focus,.form textarea:focus,.form select:focus{border-color:#3975b5}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+.form textarea{min-height:100px}
+.course-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.course-list .info-card{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.course-list h3{margin:0}
+.tag{font-size:11px;color:#93620a;background:#fff4dc;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.footer{background:#0a1e3c;color:#dce4ef;padding:45px 5% 18px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:25px;max-width:1250px;margin:auto}
+.footer h3{color:#ffd36b;font-size:14px}
+.footer p,.footer a{font-size:12px;color:#c4d0e0;line-height:1.8;display:block}
+.copyright{border-top:1px solid #ffffff22;margin-top:28px;padding-top:16px;text-align:center;font-size:11px;color:#9eacc0}
+.toast{position:fixed;right:20px;bottom:20px;background:#12294d;color:white;padding:14px 18px;border-radius:6px;z-index:50;display:none;box-shadow:0 8px 30px #0003;font-size:13px}
+.toast.show{display:block}
+.modal{display:none;position:fixed;inset:0;background:#07172dcc;z-index:60;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:9px;padding:22px;max-width:520px;width:100%;max-height:85vh;overflow:auto}
+.modal-box h3{color:var(--blue)}
+.modal-close{float:right;border:0;background:#edf1f7;border-radius:50%;width:30px;height:30px}
+
+@media(max-width:950px){.nav-inner{padding:0 3%}
+.nav a,.nav button{padding:14px 8px;font-size:11px}
+.quick-links{grid-template-columns:repeat(2,1fr)}
+.feature-grid,.course-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){.top-strip{padding:8px 4%;font-size:10px}
+.masthead{padding:13px 4%}
+.identity h1{font-size:16px}
+.logo{width:48px;height:48px;font-size:23px}
+.admission-call{font-size:10px}
+.admission-call strong{font-size:14px}
+.menu-toggle{display:block}
+.nav-inner{display:block;padding:0 4%}
+.nav-top{display:flex;justify-content:space-between;align-items:center}
+.nav .navlinks{display:none;flex-direction:column;align-items:stretch;padding-bottom:8px}
+.nav.open .navlinks{display:flex}
+.nav .navlinks>a,.nav .navlinks>div>a,.nav .navlinks>div>button{width:100%;text-align:left;padding:12px}
+.dropdown-menu{position:static;box-shadow:none;border-top:0;background:#1c4778;max-height:none}
+.dropdown-menu a{color:white!important;padding-left:25px!important;background:#1c4778!important}
+.nav .apply{margin:5px 0}
+.hero{min-height:390px;padding:45px 6%}
+.hero:after{right:-30px;font-size:150px}
+.hero p{font-size:14px}
+.quick-links{padding:0 4%;gap:8px}
+.quick{padding:12px}
+.quick small{font-size:10px}
+.section{padding:45px 4%}
+.about-grid,.two-col{grid-template-columns:1fr}
+.about-art{min-height:220px;font-size:75px}
+.feature-grid,.course-grid,.cards{grid-template-columns:1fr}
+.stats-band{grid-template-columns:repeat(2,1fr)}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+.gallery-item{height:135px}
+.course-list{grid-template-columns:1fr}
+.form{grid-template-columns:1fr}
+.form .full{grid-column:auto}
+.footer-grid{grid-template-columns:1fr 1fr}
+.inner-hero{padding:35px 5%}
+.inner-hero h2{font-size:26px}
+}
+
+</style>
+</head>
+<body>
+<div class="top-strip"><div>📍 Belawadi, Srirangapatna, Mandya, Karnataka</div><div><a href="tel:9620228256">Admission: 9620228256</a><a href="mailto:principal@mitmysore.in">Email</a><a href="https://admission.mitmysore.in/" target="_blank">UG/PG Apply Portal ↗</a></div></div>
+<header class="masthead"><div class="identity"><div class="logo">🏛</div><div><h1>MAHARAJA INSTITUTE<br>OF TECHNOLOGY MYSORE</h1><p>Knowledge · Innovation · Excellence</p></div></div><div class="admission-call">Admissions & Enquiries<strong>+91 96202 28256</strong><small>Autonomous Institution · Mysuru Region</small></div></header>
+<nav class="nav" id="navbar"><div class="nav-inner"><div class="nav-top"><span style="font-weight:bold;padding:12px 0">MITM MENU</span><button class="menu-toggle" id="menuToggle">☰</button></div><div class="navlinks">
+<a href="#home" class="active" data-page="home">HOME</a>
+<div class="dropdown"><button>ABOUT US ▾</button><div class="dropdown-menu"><a href="#about" data-page="about">About MITM</a><a href="#vision" data-page="vision">Vision & Mission</a><a href="#management" data-page="management">Management</a><a href="#principal" data-page="principal">Principal's Message</a><a href="#council" data-page="council">Governing Council</a></div></div>
+<div class="dropdown"><button>ACADEMICS ▾</button><div class="dropdown-menu"><a href="#academics" data-page="academics">All Programmes</a><a href="#ug" data-page="ug">Undergraduate</a><a href="#pg" data-page="pg">Postgraduate</a><a href="#departments" data-page="departments">Departments</a><a href="#rules" data-page="rules">Rules & Regulations</a></div></div>
+<div class="dropdown"><button>ADMISSIONS ▾</button><div class="dropdown-menu"><a href="#admissions" data-page="admissions">UG Admissions</a><a href="#pgadmissions" data-page="pgadmissions">PG Admissions</a><a href="#enquiry" data-page="enquiry">Admission Enquiry</a></div></div>
+<a href="#placements" data-page="placements">PLACEMENTS</a><a href="#research" data-page="research">R&D</a><a href="#coe" data-page="coe">COE</a>
+<div class="dropdown"><button>CAMPUS LIFE ▾</button><div class="dropdown-menu"><a href="#facilities" data-page="facilities">Facilities</a><a href="#transport" data-page="transport">Transportation</a><a href="#hostel" data-page="hostel">Hostel</a><a href="#sports" data-page="sports">Sports</a><a href="#cafeteria" data-page="cafeteria">Cafeteria</a><a href="#library" data-page="library">Library</a></div></div>
+<div class="dropdown"><button>MORE ▾</button><div class="dropdown-menu"><a href="#committees" data-page="committees">Committees</a><a href="#disclosures" data-page="disclosures">Mandatory Disclosures</a><a href="#gallery" data-page="gallery">Gallery</a><a href="#announcements" data-page="announcements">Announcements</a><a href="#contact" data-page="contact">Contact</a></div></div>
+<a class="campus-connect" href="CampusConnect.html">🏛 CAMPUS CONNECT</a>
+<a class="apply" href="#enquiry" data-page="enquiry">ENQUIRE NOW</a>
+</div></div></nav>
+<div class="ticker"><b>📢 LATEST UPDATES</b><marquee id="tickerText">Admissions enquiry open · Check latest campus announcements · Explore undergraduate and postgraduate programmes</marquee></div>
+
+<main>
+<section class="page active" id="page-home">
+<div class="hero"><div class="hero-content"><div class="eyebrow">Welcome to MIT Mysore</div><h2>Empowering Minds.<br>Building the Future.</h2><p>Maharaja Institute of Technology Mysore is committed to academic excellence, innovation, research and holistic student development.</p><a class="btn" href="#about" data-page="about">EXPLORE MITM →</a><a class="btn outline" href="#enquiry" data-page="enquiry">ADMISSION ENQUIRY</a></div></div>
+<div class="quick-links"><a class="quick" href="#academics" data-page="academics"><span class="qicon">🎓</span><span><b>Academic Programmes</b><small>Explore UG & PG courses</small></span></a><a class="quick" href="#placements" data-page="placements"><span class="qicon">💼</span><span><b>Placements</b><small>Career opportunities</small></span></a><a class="quick" href="#library" data-page="library"><span class="qicon">📚</span><span><b>Library</b><small>Learning resources</small></span></a><a class="quick" href="#announcements" data-page="announcements"><span class="qicon">📣</span><span><b>Notifications</b><small>News & announcements</small></span></a></div>
+<section class="section"><div class="about-grid"><div class="about-art">🏫</div><div class="about-copy"><div class="eyebrow">About the Institution</div><h2>Welcome to Maharaja Institute of Technology Mysore</h2><p>MIT Mysore aims to provide a balanced learning environment that encourages technical knowledge, creativity, innovation and social responsibility. The institution offers undergraduate and postgraduate programmes supported by academic facilities, research opportunities and campus services.</p><a class="btn blue" href="#about" data-page="about">KNOW MORE</a></div></div></section>
+<div class="stats-band"><div class="stat"><strong>2005</strong><span>Trust established</span></div><div class="stat"><strong>11+</strong><span>UG programme areas</span></div><div class="stat"><strong>100+</strong><span>Transport buses (institution website claim)</span></div><div class="stat"><strong>80 km</strong><span>Transport coverage (institution website claim)</span></div></div>
+<section class="section alt"><div class="section-head"><div class="eyebrow">Discover MITM</div><h2>Campus Facilities</h2><p>Facilities supporting academic learning, research, student life and career development.</p></div><div class="feature-grid">
+<div class="feature"><div class="symbol">🚌</div><h3>Transportation</h3><p>Transport services connecting Mysuru and nearby towns.</p><a class="text-link" href="#transport" data-page="transport">EXPLORE →</a></div>
+<div class="feature"><div class="symbol">💼</div><h3>Placement & Training</h3><p>Career guidance, training and industry interaction for students.</p><a class="text-link" href="#placements" data-page="placements">EXPLORE →</a></div>
+<div class="feature"><div class="symbol">🏠</div><h3>Hostel</h3><p>Residential facilities and student support services.</p><a class="text-link" href="#hostel" data-page="hostel">EXPLORE →</a></div>
+<div class="feature"><div class="symbol">📚</div><h3>Library</h3><p>Academic resources and study spaces for the campus community.</p><a class="text-link" href="#library" data-page="library">EXPLORE →</a></div>
+<div class="feature"><div class="symbol">🔬</div><h3>Research & Development</h3><p>Research culture, innovation and project development.</p><a class="text-link" href="#research" data-page="research">EXPLORE →</a></div>
+<div class="feature"><div class="symbol">⚽</div><h3>Sports & Activities</h3><p>Opportunities for physical education and extracurricular activities.</p><a class="text-link" href="#sports" data-page="sports">EXPLORE →</a></div>
+</div></section>
+<section class="section"><div class="section-head"><div class="eyebrow">Study at MITM</div><h2>Academic Programmes</h2><p>Explore engineering, technology and management programmes.</p></div><div class="course-grid" id="homeCourses"></div><div style="text-align:center;margin-top:24px"><a class="btn blue" href="#academics" data-page="academics">VIEW ALL PROGRAMMES</a></div></section>
+<section class="section alt"><div class="two-col"><div class="info-card"><h2>General Notifications</h2><div id="homeNotices"></div><a class="text-link" href="#announcements" data-page="announcements">ALL ANNOUNCEMENTS →</a></div><div class="info-card"><h2>Exam Notifications</h2><div class="notice"><div class="notice-date">EXAM</div><div><h3>Examination Updates</h3><p>Check the examination section for schedules, results and controller of examinations updates.</p><a class="text-link" href="#coe" data-page="coe">VISIT COE →</a></div></div><div class="notice"><div class="notice-date">PDF</div><div><h3>Rules & Regulations</h3><p>View academic rules, examination manuals and scheme documents.</p><a class="text-link" href="#rules" data-page="rules">VIEW DOCUMENTS →</a></div></div></div></div></section>
+<section class="section"><div class="section-head"><div class="eyebrow">Campus moments</div><h2>Life at MITM</h2><p>Academic events, student activities and campus experiences.</p></div><div class="gallery-grid"><div class="gallery-item" data-gallery="Campus"><span>Campus</span>🏫</div><div class="gallery-item" data-gallery="Laboratories"><span>Laboratories</span>🔬</div><div class="gallery-item" data-gallery="Events"><span>Events</span>🎤</div><div class="gallery-item" data-gallery="Student Activities"><span>Student Activities</span>🎓</div></div><div style="text-align:center;margin-top:20px"><a class="btn blue" href="#gallery" data-page="gallery">VIEW GALLERY</a></div></section>
+</section>
+
+<!-- Inner pages are populated by JavaScript templates -->
+<div id="dynamicPages"></div>
+</main>
+<footer class="footer"><div class="footer-grid"><div><div class="identity"><div class="logo">🏛</div><div><h1 style="color:white;font-size:15px">MAHARAJA INSTITUTE<br>OF TECHNOLOGY MYSORE</h1><p style="color:#bdcbe0">Knowledge · Innovation · Excellence</p></div></div><p>An engineering and technology institution located at Belawadi, Srirangapatna, Karnataka.</p></div><div><h3>QUICK LINKS</h3><a href="#about" data-page="about">About MITM</a><a href="#academics" data-page="academics">Academics</a><a href="#placements" data-page="placements">Placements</a><a href="#gallery" data-page="gallery">Gallery</a></div><div><h3>STUDENT LINKS</h3><a href="#coe" data-page="coe">Examination (COE)</a><a href="#library" data-page="library">Library</a><a href="#rules" data-page="rules">Rules & Regulations</a><a href="#disclosures" data-page="disclosures">Mandatory Disclosure</a></div><div><h3>CONTACT US</h3><p>Belawadi, Srirangapatna Tq, Mandya, Karnataka</p><a href="tel:9620228256">Admission: 9620228256</a><a href="tel:9620228021">Other Queries: 9620228021/22</a><a href="mailto:principal@mitmysore.in">principal@mitmysore.in</a><a href="https://maps.google.com/?q=MIT+Mysore" target="_blank">Open Map ↗</a></div></div><div class="copyright">© <span id="year"></span> MIT Mysore – Demonstration frontend. Unofficial student-built prototype; not the institution's official website.</div></footer>
+<div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-box"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<script>
+const programs=[
+['Civil Engineering','E158CV','BE / UG'],['Computer Science & Engineering','E158CS','BE / UG'],['CSE (Artificial Intelligence)','E158CA','BE / UG'],['CSE (Data Science)','E158CD','BE / UG'],['Computer Science & Business Systems','E158CB','BE / UG'],['Electronics & Communication Engineering','E158EC','BE / UG'],['Information Science & Engineering','E158IS','BE / UG'],['Mechanical Engineering','E158ME','BE / UG'],['Computer Engineering','E158CE','BE / UG'],['CSE (AI & Machine Learning)','E158CI','BE / UG'],['CSE (IoT & Cyber Security)','E158IC','BE / UG'],['Master of Computer Applications','C-446','PG'],['Master of Business Administration','B-219','PG'],['M.Tech – Thermal Power Engineering','MTECH','PG'],['M.Tech – Computer Science & Engineering','MTECH','PG'],['M.Tech – Signal Processing','MTECH','PG'],['M.Tech – Electronics','MTECH','PG'],['M.Tech – Civil Engineering','MTECH','PG']];
+const notices=[
+['DEC 2026','Admission Enquiry','Contact the admissions office for current UG and PG admission guidance.','Admission'],
+['DEC 2026','Academic Notifications','Students should check official institutional channels for the latest academic circulars.','Notice'],
+['DEC 2026','Examination Updates','Refer to the Controller of Examinations section for schedules and results.','Examination'],
+['DEC 2026','Campus Events','Watch this section for workshops, seminars and student activities.','Event']
+];
+const pages={
+about:['About MIT Mysore','Maharaja Institute of Technology Mysore is an institution established under Maharaja Education Trust. The institution focuses on providing a balanced learning environment through engineering education, research, innovation and student development.','Institution overview'],
+vision:['Vision & Mission','Vision: To be a centre of excellence in technical education and research, nurturing competent professionals and responsible citizens. Mission: To provide quality education, encourage innovation and research, and develop graduates with professional ethics.','Institutional direction'],
+management:['Maharaja Education Trust','Maharaja Education Trust was established in 2005 with the objective of serving society through educational institutions and providing a balanced learning environment.','Management'],
+principal:['Principal’s Message','The institution aims to transform individuals and communities through education. Its campus serves students from rural and semi-urban backgrounds and is supported by transport services connecting nearby places.','Leadership'],
+council:['Governing Council','Institutional governance, academic leadership and administration support the strategic development of the institution. Refer to official MIT Mysore publications for current member names and roles.','Administration'],
+academics:['Academic Programmes','Explore undergraduate and postgraduate programmes offered by the institution. Course availability, intake, eligibility and approvals can change; verify current details with the institution before applying.','Programmes'],
+ug:['Undergraduate Programmes','Bachelor of Engineering programmes cover multiple engineering and technology disciplines. Select a programme to view its basic details.','UG programmes'],
+pg:['Postgraduate Programmes','Postgraduate options include MCA, MBA and M.Tech specialisations. Contact the institution for current intake, eligibility and admission schedules.','PG programmes'],
+departments:['Departments','The institution offers programmes across civil, computer science, artificial intelligence, data science, information science, electronics and communication, mechanical and related disciplines.','Academic departments'],
+admissions:['Admission – Undergraduate','UG admission information includes eligibility, entrance routes and enquiry support. The official website describes 2nd PUC / 12th standard eligibility and CET or COMEDK qualifying-rank routes. Verify the current admission-year rules before applying.','Admissions'],
+pgadmissions:['Admission – Postgraduate','PG admissions are programme-specific. Check the current entrance requirements, eligibility, seat availability and application process with the admissions office.','Admissions'],
+enquiry:['Admission Enquiry','Send a sample enquiry through this frontend form. This demonstration stores no data on an institution server and does not submit an official application.','Get in touch'],
+placements:['Placement & Training','MIT Mysore describes a dedicated Placement and Training Cell that prepares students with industry-relevant skills and connects them with recruiters. Add verified year-wise placement reports and recruiter information here.','Career development'],
+research:['Research & Development','Research and development activities support innovation, faculty research, student projects and collaboration. Visit the official research portal for current projects and publications.','Innovation'],
+coe:['Controller of Examinations (COE)','This section is a student-facing information hub for examination notifications, timetables, results, academic calendars and examination manuals. Use the institution’s official COE resources for live updates.','Examinations'],
+facilities:['Campus Facilities','Campus facilities include classrooms, laboratories, seminar halls, library resources, transportation, sports infrastructure and spaces for innovation and extracurricular activities.','Campus'],
+transport:['Transportation','The MIT Mysore website describes transportation coverage across Mysuru and nearby towns. Contact the institution to confirm current routes, timings, fees and availability.','Campus life'],
+hostel:['Hostel','The institution website describes hostel facilities for boys and girls. Contact the college office for current accommodation availability, fees, rules and facilities.','Campus life'],
+sports:['Physical Education & Sports','Sports and physical education support student fitness, teamwork and extracurricular participation. Add verified schedules, facilities and achievements here.','Campus life'],
+cafeteria:['Cafeteria','The campus cafeteria section can provide information about food services, timings and facilities. Confirm current operating details with the campus.','Campus life'],
+library:['Library','The library supports academic learning through books, journals, digital resources and study spaces. Use the official MIT Mysore library portal for catalogue and account services.','Learning resources'],
+committees:['Institutional Committees','Committee information includes statutory and college committees such as grievance redressal, anti-ragging, anti-sexual harassment, SC/ST welfare, IQAC, NSS, EDC, cultural, sports and student mentoring.','Governance & support'],
+disclosures:['Mandatory Disclosures','Institutional disclosure resources include NAAC, NBA, ISO, NIRF, RTI, VTU affiliation, AICTE, audit reports, student and faculty lists and related documents. Upload verified official PDFs and links here.','Transparency'],
+rules:['Rules & Regulations','The official site lists academic scheme rules, examination manuals and malpractice regulations for different programmes and schemes.','Academic policies'],
+gallery:['Campus Gallery','A sample gallery layout for campus photographs, laboratories, events, student activities and facilities. Replace demo tiles with institution-approved photographs.','Photo gallery'],
+announcements:['Announcements & Notifications','Browse sample campus announcements. Current circulars and deadlines must be confirmed through official MIT Mysore channels.','Latest updates'],
+contact:['Contact MIT Mysore','For admission queries, the official website lists 9620228256. For other related queries, it lists 9620228021 / 9620228022. Email: principal@mitmysore.in.','Reach the institution']
+};
+const pageContainer=document.getElementById('dynamicPages');
+for(const [key,data] of Object.entries(pages)){let el=document.createElement('section');el.className='page';el.id='page-'+key;el.innerHTML=`<div class="inner-hero"><h2>${data[0]}</h2><p>Home / ${data[0]}</p></div><div class="content"><div class="eyebrow">${data[2]}</div><p>${data[1]}</p><div id="extra-${key}"></div></div>`;pageContainer.appendChild(el)}
+function courseCards(list){return list.map(p=>`<article class="course"><div class="course-top">🎓</div><div class="course-body"><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[2]==='PG'?'Postgraduate programme':'Undergraduate engineering programme'}</p><a class="text-link" href="#enquiry" data-page="enquiry">ENQUIRE ABOUT COURSE →</a></div></article>`).join('')}
+document.getElementById('homeCourses').innerHTML=courseCards(programs.slice(0,3));
+function noticeHTML(n){return `<div class="notice"><div class="notice-date">${n[0]}</div><div><h3>${n[1]}</h3><p>${n[2]}</p><span class="tag">${n[3]}</span></div></div>`}
+document.getElementById('homeNotices').innerHTML=notices.slice(0,3).map(noticeHTML).join('');
+const courseList=(filter='all')=>`<div class="searchbar"><input id="courseSearch" placeholder="Search programme name or code..."></div><div class="course-list" id="courseResults">${programs.filter(p=>filter==='all'||p[2]===filter).map(p=>`<div class="info-card"><div><h3>${p[0]}</h3><p>Course code: ${p[1]} · ${p[2]}</p></div><a class="text-link" href="#enquiry" data-page="enquiry">ENQUIRE →</a></div>`).join('')}</div>`;
+function renderExtra(key){
+let box=document.getElementById('extra-'+key);if(!box)return;
+if(['academics','departments'].includes(key))box.innerHTML=courseList('all');
+else if(key==='ug')box.innerHTML=courseList('BE / UG');
+else if(key==='pg')box.innerHTML=courseList('PG');
+else if(key==='announcements')box.innerHTML=`<div class="info-card">${notices.map(noticeHTML).join('')}</div>`;
+else if(key==='gallery')box.innerHTML=`<div class="gallery-grid">${['Campus','Classrooms','Laboratories','Library','Sports','Events','Seminars','Student Life'].map((x,i)=>`<div class="gallery-item" data-gallery="${x}"><span>${x}</span>${['🏫','📖','🔬','📚','⚽','🎤','🧑‍🎓','🎓'][i]}</div>`).join('')}</div>`;
+else if(key==='enquiry')box.innerHTML=`<div class="info-card"><h2>Admission Enquiry Form</h2><p>Demo form only. It will show a confirmation in this browser; it does not submit to MIT Mysore.</p><form class="form" id="enquiryForm"><div><label>Student name *</label><input required name="name" placeholder="Enter full name"></div><div><label>Mobile number *</label><input required name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></div><div><label>Email *</label><input required type="email" name="email" placeholder="name@example.com"></div><div><label>Programme interested in *</label><select required name="course"><option value="">Select programme</option>${programs.map(p=>`<option>${p[0]}</option>`).join('')}</select></div><div><label>Admission route</label><select name="route"><option>CET</option><option>COMEDK</option><option>Management</option><option>Not sure</option></select></div><div><label>Current qualification</label><select name="qualification"><option>2nd PUC / 12th</option><option>Diploma</option><option>Degree</option><option>Other</option></select></div><div class="full"><label>Message</label><textarea name="message" placeholder="Your question"></textarea></div><div class="full"><button class="btn blue">SUBMIT ENQUIRY</button></div></form></div>`;
+else if(key==='placements')box.innerHTML=`<div class="cards"><div class="info-card"><h3>Training</h3><p>Technical, aptitude, communication and interview preparation.</p></div><div class="info-card"><h3>Recruitment</h3><p>Campus recruitment drives and industry interaction.</p></div><div class="info-card"><h3>Placement Reports</h3><p>Upload verified placement statistics and annual reports to make this section current.</p></div></div>`;
+else if(key==='disclosures'||key==='rules'||key==='coe')box.innerHTML=`<div class="cards">${(key==='disclosures'?['NAAC','NBA','ISO','NIRF','RTI','VTU Affiliation','AICTE','Audit Report','Faculty List','Student List']:key==='rules'?['2025 BE Scheme Rules','2025 M.Tech Rules','2025 MCA Rules','2025 MBA Rules','COE Examination Manual','Malpractice Regulations','2023 Scheme Rules']:['Exam Notifications','Timetables','Results','Examination Manual','Academic Calendar','Circulars']).map(x=>`<div class="info-card"><h3>📄 ${x}</h3><p>Official document or notice placeholder.</p><a class="text-link" href="https://mitmysore.in/" target="_blank">CHECK OFFICIAL WEBSITE ↗</a></div>`).join('')}</div>`;
+else if(key==='committees')box.innerHTML=`<div class="cards">${['Grievance Redressal Cell','Anti Ragging Cell','Anti Sexual Harassment Cell','SC / ST Welfare Cell','Swachh Bharath Mission Cell','E-waste Management Cell','IQAC','Media Cell','NSS','EDC','Cultural Committee','Sports Committee','Student Counselling & Mentoring'].map(x=>`<div class="info-card"><h3>${x}</h3><p>Committee information, members, activities and contact details.</p></div>`).join('')}</div>`;
+else if(key==='contact')box.innerHTML=`<div class="cards"><div class="info-card"><h3>📍 Address</h3><p>Belawadi, Srirangapatna Taluk, Mandya District, Karnataka.</p><a class="text-link" href="https://maps.google.com/?q=MIT+Mysore" target="_blank">OPEN MAP ↗</a></div><div class="info-card"><h3>☎ Admission</h3><p>9620228256</p><a class="text-link" href="tel:9620228256">CALL NOW</a></div><div class="info-card"><h3>✉ Email</h3><p>principal@mitmysore.in</p><a class="text-link" href="mailto:principal@mitmysore.in">SEND EMAIL</a></div></div>`;
+else box.innerHTML=`<div class="cards"><div class="info-card"><h3>More information</h3><p>For current details, schedules, fees, routes, eligibility and official documents, contact MIT Mysore or visit the official website.</p><a class="text-link" href="https://mitmysore.in/" target="_blank">OFFICIAL MIT MYSORE WEBSITE ↗</a></div></div>`;
+}
+function showPage(key){if(!document.getElementById('page-'+key))key='home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+key));document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===key));document.getElementById('navbar').classList.remove('open');if(key!=='home')renderExtra(key);window.scrollTo({top:0,behavior:'smooth'});location.hash=key==='home'?'home':key}
+document.addEventListener('click',e=>{let a=e.target.closest('[data-page]');if(a){e.preventDefault();showPage(a.dataset.page)}let g=e.target.closest('[data-gallery]');if(g){document.getElementById('modalContent').innerHTML=`<h3>${g.dataset.gallery}</h3><p>This is a gallery placeholder. Add MIT Mysore-approved photographs for the final website.</p>`;document.getElementById('modal').classList.add('show')}});
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navbar').classList.toggle('open'));
+document.getElementById('modalClose').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
+document.addEventListener('input',e=>{if(e.target.id==='courseSearch'){let q=e.target.value.toLowerCase();document.getElementById('courseResults').innerHTML=programs.filter(p=>p.join(' ').toLowerCase().includes(q)).map(p=>`<div class="info-card"><div><h3>${p[0]}</h3><p>Course code: ${p[1]} · ${p[2]}</p></div><a class="text-link" href="#enquiry" data-page="enquiry">ENQUIRE →</a></div>`).join('')||'<p>No matching programmes.</p>'}});
+document.addEventListener('submit',e=>{if(e.target.id==='enquiryForm'){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let leads=JSON.parse(localStorage.getItem('mit_demo_enquiries')||'[]');leads.push({...d,submittedAt:new Date().toISOString()});localStorage.setItem('mit_demo_enquiries',JSON.stringify(leads));e.target.reset();toast('Demo enquiry saved in this browser. It was not sent to the college.');}});
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+document.getElementById('year').textContent=new Date().getFullYear();
+if(location.hash&&location.hash!=='#home')showPage(location.hash.slice(1));
+</script>
+</body></html>
